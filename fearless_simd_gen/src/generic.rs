@@ -18,19 +18,55 @@ pub(crate) fn fallback_method(op: Op, vec_ty: &VecType) -> TokenStream {
     crate::mk_fallback::Fallback.make_method(op, vec_ty)
 }
 
-/// Implement `count_zeros` in terms of `count_ones`, matching the scalar and
-/// portable-SIMD formulations.
-pub(crate) fn count_zeros_method(op: Op, vec_ty: &VecType) -> TokenStream {
-    assert_eq!(
-        op.method, "count_zeros",
-        "count_zeros_method only implements count_zeros"
-    );
+/// Implement `{count,leading,trailing}_{zeros,ones}` in terms of it's zeros/ones alternative.
+/// E.g. `count_ones` is implemented in terms of `count_zeros` and vice versa.
+pub(crate) fn other_count_method(op: Op, vec_ty: &VecType) -> TokenStream {
+    let other = match op.method {
+        "count_zeros" => "count_ones",
+        "count_ones" => "count_zeros",
+        "leading_zeros" => "leading_ones",
+        "leading_ones" => "leading_zeros",
+        "trailing_zeros" => "trailing_ones",
+        "trailing_ones" => "trailing_zeros",
+        _ => panic!("unsupported method '{}'", op.method),
+    };
+
     let method_sig = op.simd_trait_method_sig(vec_ty);
     let not = generic_op_name("not", vec_ty);
-    let count_ones = generic_op_name("count_ones", vec_ty);
+    let other_op = generic_op_name(other, vec_ty);
     quote! {
         #method_sig {
-            self.#count_ones(self.#not(a))
+            self.#other_op(self.#not(a))
+        }
+    }
+}
+/// Implement `trailing_{zeros,ones}` in terms of `count_ones`.
+pub(crate) fn trailing_from_count_ones(op: Op, vec_ty: &VecType) -> TokenStream {
+    // Basic reductions are:
+    //   trailing_zeros(a) = count_ones(!a & (a - 1))
+    //   trailing_ones(a)  = count_ones(a & (!a - 1))
+
+    let method_sig = op.simd_trait_method_sig(vec_ty);
+
+    let not_op = generic_op_name("not", vec_ty);
+    let and_op = generic_op_name("and", vec_ty);
+    let sub_op = generic_op_name("sub", vec_ty);
+    let splat_op = generic_op_name("splat", vec_ty);
+    let count_ones_op = generic_op_name("count_ones", vec_ty);
+
+    let expr = match op.method {
+        "trailing_zeros" => {
+            quote! { self.#and_op(self.#not_op(a), self.#sub_op(a, self.#splat_op(1))) }
+        }
+        "trailing_ones" => {
+            quote! { self.#and_op(a, self.#sub_op(self.#not_op(a), self.#splat_op(1))) }
+        }
+        _ => panic!("unsupported method '{}'", op.method),
+    };
+
+    quote! {
+        #method_sig {
+            self.#count_ones_op(#expr)
         }
     }
 }

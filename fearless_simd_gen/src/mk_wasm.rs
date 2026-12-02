@@ -7,11 +7,12 @@ use quote::{format_ident, quote};
 use crate::arch::wasm::{arch_prefix, v128_intrinsic};
 use crate::generic::{
     CompactOptions, byte_compact_op, compact_128_op, composed_compact_op,
-    concat_swizzle_dyn_precise_body, count_zeros_method, fallback_method, generic_block_combine,
-    generic_block_split, generic_clamp_int, generic_classify, generic_mask_from_vector,
-    generic_mask_set, generic_mask_to_vector, generic_op_name, generic_round,
-    generic_to_degrees_radians, integer_lane_mask_rotate, integer_lane_mask_splat_arg,
+    concat_swizzle_dyn_precise_body, fallback_method, generic_block_combine, generic_block_split,
+    generic_clamp_int, generic_classify, generic_mask_from_vector, generic_mask_set,
+    generic_mask_to_vector, generic_op_name, generic_round, generic_to_degrees_radians,
+    integer_lane_mask_rotate, integer_lane_mask_splat_arg, other_count_method,
     recursive_swizzle_dyn_precise_body, reverse_method, reverse_vector_mask_method,
+    trailing_from_count_ones,
 };
 use crate::level::Level;
 use crate::ops::{
@@ -507,11 +508,21 @@ impl Level for WasmSimd128 {
                 }
 
                 if method == "count_zeros" {
-                    return count_zeros_method(op, vec_ty);
+                    return other_count_method(op, vec_ty);
                 }
-
                 if method == "count_ones" {
                     return count_ones_method(op, vec_ty);
+                }
+                if matches!(method, "trailing_zeros" | "trailing_ones") {
+                    return trailing_from_count_ones(op, vec_ty);
+                }
+                if matches!(method, "leading_zeros" | "leading_ones") {
+                    let trailing = format_ident!("trailing_{}", &method["leading_".len()..]);
+                    return quote! {
+                        #method_sig {
+                            a.reverse_bits().#trailing()
+                        }
+                    };
                 }
 
                 if method == "swap_bytes" {

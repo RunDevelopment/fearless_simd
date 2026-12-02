@@ -968,44 +968,132 @@ impl Simd for Sse2 {
     #[inline(always)]
     fn count_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
         [
-            i8::try_from(a[0usize].count_ones()).unwrap(),
-            i8::try_from(a[1usize].count_ones()).unwrap(),
-            i8::try_from(a[2usize].count_ones()).unwrap(),
-            i8::try_from(a[3usize].count_ones()).unwrap(),
-            i8::try_from(a[4usize].count_ones()).unwrap(),
-            i8::try_from(a[5usize].count_ones()).unwrap(),
-            i8::try_from(a[6usize].count_ones()).unwrap(),
-            i8::try_from(a[7usize].count_ones()).unwrap(),
-            i8::try_from(a[8usize].count_ones()).unwrap(),
-            i8::try_from(a[9usize].count_ones()).unwrap(),
-            i8::try_from(a[10usize].count_ones()).unwrap(),
-            i8::try_from(a[11usize].count_ones()).unwrap(),
-            i8::try_from(a[12usize].count_ones()).unwrap(),
-            i8::try_from(a[13usize].count_ones()).unwrap(),
-            i8::try_from(a[14usize].count_ones()).unwrap(),
-            i8::try_from(a[15usize].count_ones()).unwrap(),
+            a[0usize].count_ones() as i8,
+            a[1usize].count_ones() as i8,
+            a[2usize].count_ones() as i8,
+            a[3usize].count_ones() as i8,
+            a[4usize].count_ones() as i8,
+            a[5usize].count_ones() as i8,
+            a[6usize].count_ones() as i8,
+            a[7usize].count_ones() as i8,
+            a[8usize].count_ones() as i8,
+            a[9usize].count_ones() as i8,
+            a[10usize].count_ones() as i8,
+            a[11usize].count_ones() as i8,
+            a[12usize].count_ones() as i8,
+            a[13usize].count_ones() as i8,
+            a[14usize].count_ones() as i8,
+            a[15usize].count_ones() as i8,
         ]
         .simd_into(self)
     }
     #[inline(always)]
     fn count_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
         [
-            i8::try_from(a[0usize].count_zeros()).unwrap(),
-            i8::try_from(a[1usize].count_zeros()).unwrap(),
-            i8::try_from(a[2usize].count_zeros()).unwrap(),
-            i8::try_from(a[3usize].count_zeros()).unwrap(),
-            i8::try_from(a[4usize].count_zeros()).unwrap(),
-            i8::try_from(a[5usize].count_zeros()).unwrap(),
-            i8::try_from(a[6usize].count_zeros()).unwrap(),
-            i8::try_from(a[7usize].count_zeros()).unwrap(),
-            i8::try_from(a[8usize].count_zeros()).unwrap(),
-            i8::try_from(a[9usize].count_zeros()).unwrap(),
-            i8::try_from(a[10usize].count_zeros()).unwrap(),
-            i8::try_from(a[11usize].count_zeros()).unwrap(),
-            i8::try_from(a[12usize].count_zeros()).unwrap(),
-            i8::try_from(a[13usize].count_zeros()).unwrap(),
-            i8::try_from(a[14usize].count_zeros()).unwrap(),
-            i8::try_from(a[15usize].count_zeros()).unwrap(),
+            a[0usize].count_zeros() as i8,
+            a[1usize].count_zeros() as i8,
+            a[2usize].count_zeros() as i8,
+            a[3usize].count_zeros() as i8,
+            a[4usize].count_zeros() as i8,
+            a[5usize].count_zeros() as i8,
+            a[6usize].count_zeros() as i8,
+            a[7usize].count_zeros() as i8,
+            a[8usize].count_zeros() as i8,
+            a[9usize].count_zeros() as i8,
+            a[10usize].count_zeros() as i8,
+            a[11usize].count_zeros() as i8,
+            a[12usize].count_zeros() as i8,
+            a[13usize].count_zeros() as i8,
+            a[14usize].count_zeros() as i8,
+            a[15usize].count_zeros() as i8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        [
+            a[0usize].leading_ones() as i8,
+            a[1usize].leading_ones() as i8,
+            a[2usize].leading_ones() as i8,
+            a[3usize].leading_ones() as i8,
+            a[4usize].leading_ones() as i8,
+            a[5usize].leading_ones() as i8,
+            a[6usize].leading_ones() as i8,
+            a[7usize].leading_ones() as i8,
+            a[8usize].leading_ones() as i8,
+            a[9usize].leading_ones() as i8,
+            a[10usize].leading_ones() as i8,
+            a[11usize].leading_ones() as i8,
+            a[12usize].leading_ones() as i8,
+            a[13usize].leading_ones() as i8,
+            a[14usize].leading_ones() as i8,
+            a[15usize].leading_ones() as i8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        [
+            a[0usize].leading_zeros() as i8,
+            a[1usize].leading_zeros() as i8,
+            a[2usize].leading_zeros() as i8,
+            a[3usize].leading_zeros() as i8,
+            a[4usize].leading_zeros() as i8,
+            a[5usize].leading_zeros() as i8,
+            a[6usize].leading_zeros() as i8,
+            a[7usize].leading_zeros() as i8,
+            a[8usize].leading_zeros() as i8,
+            a[9usize].leading_zeros() as i8,
+            a[10usize].leading_zeros() as i8,
+            a[11usize].leading_zeros() as i8,
+            a[12usize].leading_zeros() as i8,
+            a[13usize].leading_zeros() as i8,
+            a[14usize].leading_zeros() as i8,
+            a[15usize].leading_zeros() as i8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        [
+            a[0usize].trailing_ones() as i8,
+            a[1usize].trailing_ones() as i8,
+            a[2usize].trailing_ones() as i8,
+            a[3usize].trailing_ones() as i8,
+            a[4usize].trailing_ones() as i8,
+            a[5usize].trailing_ones() as i8,
+            a[6usize].trailing_ones() as i8,
+            a[7usize].trailing_ones() as i8,
+            a[8usize].trailing_ones() as i8,
+            a[9usize].trailing_ones() as i8,
+            a[10usize].trailing_ones() as i8,
+            a[11usize].trailing_ones() as i8,
+            a[12usize].trailing_ones() as i8,
+            a[13usize].trailing_ones() as i8,
+            a[14usize].trailing_ones() as i8,
+            a[15usize].trailing_ones() as i8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        [
+            a[0usize].trailing_zeros() as i8,
+            a[1usize].trailing_zeros() as i8,
+            a[2usize].trailing_zeros() as i8,
+            a[3usize].trailing_zeros() as i8,
+            a[4usize].trailing_zeros() as i8,
+            a[5usize].trailing_zeros() as i8,
+            a[6usize].trailing_zeros() as i8,
+            a[7usize].trailing_zeros() as i8,
+            a[8usize].trailing_zeros() as i8,
+            a[9usize].trailing_zeros() as i8,
+            a[10usize].trailing_zeros() as i8,
+            a[11usize].trailing_zeros() as i8,
+            a[12usize].trailing_zeros() as i8,
+            a[13usize].trailing_zeros() as i8,
+            a[14usize].trailing_zeros() as i8,
+            a[15usize].trailing_zeros() as i8,
         ]
         .simd_into(self)
     }
@@ -1922,44 +2010,132 @@ impl Simd for Sse2 {
     #[inline(always)]
     fn count_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
         [
-            u8::try_from(a[0usize].count_ones()).unwrap(),
-            u8::try_from(a[1usize].count_ones()).unwrap(),
-            u8::try_from(a[2usize].count_ones()).unwrap(),
-            u8::try_from(a[3usize].count_ones()).unwrap(),
-            u8::try_from(a[4usize].count_ones()).unwrap(),
-            u8::try_from(a[5usize].count_ones()).unwrap(),
-            u8::try_from(a[6usize].count_ones()).unwrap(),
-            u8::try_from(a[7usize].count_ones()).unwrap(),
-            u8::try_from(a[8usize].count_ones()).unwrap(),
-            u8::try_from(a[9usize].count_ones()).unwrap(),
-            u8::try_from(a[10usize].count_ones()).unwrap(),
-            u8::try_from(a[11usize].count_ones()).unwrap(),
-            u8::try_from(a[12usize].count_ones()).unwrap(),
-            u8::try_from(a[13usize].count_ones()).unwrap(),
-            u8::try_from(a[14usize].count_ones()).unwrap(),
-            u8::try_from(a[15usize].count_ones()).unwrap(),
+            a[0usize].count_ones() as u8,
+            a[1usize].count_ones() as u8,
+            a[2usize].count_ones() as u8,
+            a[3usize].count_ones() as u8,
+            a[4usize].count_ones() as u8,
+            a[5usize].count_ones() as u8,
+            a[6usize].count_ones() as u8,
+            a[7usize].count_ones() as u8,
+            a[8usize].count_ones() as u8,
+            a[9usize].count_ones() as u8,
+            a[10usize].count_ones() as u8,
+            a[11usize].count_ones() as u8,
+            a[12usize].count_ones() as u8,
+            a[13usize].count_ones() as u8,
+            a[14usize].count_ones() as u8,
+            a[15usize].count_ones() as u8,
         ]
         .simd_into(self)
     }
     #[inline(always)]
     fn count_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
         [
-            u8::try_from(a[0usize].count_zeros()).unwrap(),
-            u8::try_from(a[1usize].count_zeros()).unwrap(),
-            u8::try_from(a[2usize].count_zeros()).unwrap(),
-            u8::try_from(a[3usize].count_zeros()).unwrap(),
-            u8::try_from(a[4usize].count_zeros()).unwrap(),
-            u8::try_from(a[5usize].count_zeros()).unwrap(),
-            u8::try_from(a[6usize].count_zeros()).unwrap(),
-            u8::try_from(a[7usize].count_zeros()).unwrap(),
-            u8::try_from(a[8usize].count_zeros()).unwrap(),
-            u8::try_from(a[9usize].count_zeros()).unwrap(),
-            u8::try_from(a[10usize].count_zeros()).unwrap(),
-            u8::try_from(a[11usize].count_zeros()).unwrap(),
-            u8::try_from(a[12usize].count_zeros()).unwrap(),
-            u8::try_from(a[13usize].count_zeros()).unwrap(),
-            u8::try_from(a[14usize].count_zeros()).unwrap(),
-            u8::try_from(a[15usize].count_zeros()).unwrap(),
+            a[0usize].count_zeros() as u8,
+            a[1usize].count_zeros() as u8,
+            a[2usize].count_zeros() as u8,
+            a[3usize].count_zeros() as u8,
+            a[4usize].count_zeros() as u8,
+            a[5usize].count_zeros() as u8,
+            a[6usize].count_zeros() as u8,
+            a[7usize].count_zeros() as u8,
+            a[8usize].count_zeros() as u8,
+            a[9usize].count_zeros() as u8,
+            a[10usize].count_zeros() as u8,
+            a[11usize].count_zeros() as u8,
+            a[12usize].count_zeros() as u8,
+            a[13usize].count_zeros() as u8,
+            a[14usize].count_zeros() as u8,
+            a[15usize].count_zeros() as u8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        [
+            a[0usize].leading_ones() as u8,
+            a[1usize].leading_ones() as u8,
+            a[2usize].leading_ones() as u8,
+            a[3usize].leading_ones() as u8,
+            a[4usize].leading_ones() as u8,
+            a[5usize].leading_ones() as u8,
+            a[6usize].leading_ones() as u8,
+            a[7usize].leading_ones() as u8,
+            a[8usize].leading_ones() as u8,
+            a[9usize].leading_ones() as u8,
+            a[10usize].leading_ones() as u8,
+            a[11usize].leading_ones() as u8,
+            a[12usize].leading_ones() as u8,
+            a[13usize].leading_ones() as u8,
+            a[14usize].leading_ones() as u8,
+            a[15usize].leading_ones() as u8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        [
+            a[0usize].leading_zeros() as u8,
+            a[1usize].leading_zeros() as u8,
+            a[2usize].leading_zeros() as u8,
+            a[3usize].leading_zeros() as u8,
+            a[4usize].leading_zeros() as u8,
+            a[5usize].leading_zeros() as u8,
+            a[6usize].leading_zeros() as u8,
+            a[7usize].leading_zeros() as u8,
+            a[8usize].leading_zeros() as u8,
+            a[9usize].leading_zeros() as u8,
+            a[10usize].leading_zeros() as u8,
+            a[11usize].leading_zeros() as u8,
+            a[12usize].leading_zeros() as u8,
+            a[13usize].leading_zeros() as u8,
+            a[14usize].leading_zeros() as u8,
+            a[15usize].leading_zeros() as u8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        [
+            a[0usize].trailing_ones() as u8,
+            a[1usize].trailing_ones() as u8,
+            a[2usize].trailing_ones() as u8,
+            a[3usize].trailing_ones() as u8,
+            a[4usize].trailing_ones() as u8,
+            a[5usize].trailing_ones() as u8,
+            a[6usize].trailing_ones() as u8,
+            a[7usize].trailing_ones() as u8,
+            a[8usize].trailing_ones() as u8,
+            a[9usize].trailing_ones() as u8,
+            a[10usize].trailing_ones() as u8,
+            a[11usize].trailing_ones() as u8,
+            a[12usize].trailing_ones() as u8,
+            a[13usize].trailing_ones() as u8,
+            a[14usize].trailing_ones() as u8,
+            a[15usize].trailing_ones() as u8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        [
+            a[0usize].trailing_zeros() as u8,
+            a[1usize].trailing_zeros() as u8,
+            a[2usize].trailing_zeros() as u8,
+            a[3usize].trailing_zeros() as u8,
+            a[4usize].trailing_zeros() as u8,
+            a[5usize].trailing_zeros() as u8,
+            a[6usize].trailing_zeros() as u8,
+            a[7usize].trailing_zeros() as u8,
+            a[8usize].trailing_zeros() as u8,
+            a[9usize].trailing_zeros() as u8,
+            a[10usize].trailing_zeros() as u8,
+            a[11usize].trailing_zeros() as u8,
+            a[12usize].trailing_zeros() as u8,
+            a[13usize].trailing_zeros() as u8,
+            a[14usize].trailing_zeros() as u8,
+            a[15usize].trailing_zeros() as u8,
         ]
         .simd_into(self)
     }
@@ -2921,28 +3097,84 @@ impl Simd for Sse2 {
     #[inline(always)]
     fn count_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
         [
-            i16::try_from(a[0usize].count_ones()).unwrap(),
-            i16::try_from(a[1usize].count_ones()).unwrap(),
-            i16::try_from(a[2usize].count_ones()).unwrap(),
-            i16::try_from(a[3usize].count_ones()).unwrap(),
-            i16::try_from(a[4usize].count_ones()).unwrap(),
-            i16::try_from(a[5usize].count_ones()).unwrap(),
-            i16::try_from(a[6usize].count_ones()).unwrap(),
-            i16::try_from(a[7usize].count_ones()).unwrap(),
+            a[0usize].count_ones() as i16,
+            a[1usize].count_ones() as i16,
+            a[2usize].count_ones() as i16,
+            a[3usize].count_ones() as i16,
+            a[4usize].count_ones() as i16,
+            a[5usize].count_ones() as i16,
+            a[6usize].count_ones() as i16,
+            a[7usize].count_ones() as i16,
         ]
         .simd_into(self)
     }
     #[inline(always)]
     fn count_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
         [
-            i16::try_from(a[0usize].count_zeros()).unwrap(),
-            i16::try_from(a[1usize].count_zeros()).unwrap(),
-            i16::try_from(a[2usize].count_zeros()).unwrap(),
-            i16::try_from(a[3usize].count_zeros()).unwrap(),
-            i16::try_from(a[4usize].count_zeros()).unwrap(),
-            i16::try_from(a[5usize].count_zeros()).unwrap(),
-            i16::try_from(a[6usize].count_zeros()).unwrap(),
-            i16::try_from(a[7usize].count_zeros()).unwrap(),
+            a[0usize].count_zeros() as i16,
+            a[1usize].count_zeros() as i16,
+            a[2usize].count_zeros() as i16,
+            a[3usize].count_zeros() as i16,
+            a[4usize].count_zeros() as i16,
+            a[5usize].count_zeros() as i16,
+            a[6usize].count_zeros() as i16,
+            a[7usize].count_zeros() as i16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        [
+            a[0usize].leading_ones() as i16,
+            a[1usize].leading_ones() as i16,
+            a[2usize].leading_ones() as i16,
+            a[3usize].leading_ones() as i16,
+            a[4usize].leading_ones() as i16,
+            a[5usize].leading_ones() as i16,
+            a[6usize].leading_ones() as i16,
+            a[7usize].leading_ones() as i16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        [
+            a[0usize].leading_zeros() as i16,
+            a[1usize].leading_zeros() as i16,
+            a[2usize].leading_zeros() as i16,
+            a[3usize].leading_zeros() as i16,
+            a[4usize].leading_zeros() as i16,
+            a[5usize].leading_zeros() as i16,
+            a[6usize].leading_zeros() as i16,
+            a[7usize].leading_zeros() as i16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        [
+            a[0usize].trailing_ones() as i16,
+            a[1usize].trailing_ones() as i16,
+            a[2usize].trailing_ones() as i16,
+            a[3usize].trailing_ones() as i16,
+            a[4usize].trailing_ones() as i16,
+            a[5usize].trailing_ones() as i16,
+            a[6usize].trailing_ones() as i16,
+            a[7usize].trailing_ones() as i16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        [
+            a[0usize].trailing_zeros() as i16,
+            a[1usize].trailing_zeros() as i16,
+            a[2usize].trailing_zeros() as i16,
+            a[3usize].trailing_zeros() as i16,
+            a[4usize].trailing_zeros() as i16,
+            a[5usize].trailing_zeros() as i16,
+            a[6usize].trailing_zeros() as i16,
+            a[7usize].trailing_zeros() as i16,
         ]
         .simd_into(self)
     }
@@ -3582,28 +3814,84 @@ impl Simd for Sse2 {
     #[inline(always)]
     fn count_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
         [
-            u16::try_from(a[0usize].count_ones()).unwrap(),
-            u16::try_from(a[1usize].count_ones()).unwrap(),
-            u16::try_from(a[2usize].count_ones()).unwrap(),
-            u16::try_from(a[3usize].count_ones()).unwrap(),
-            u16::try_from(a[4usize].count_ones()).unwrap(),
-            u16::try_from(a[5usize].count_ones()).unwrap(),
-            u16::try_from(a[6usize].count_ones()).unwrap(),
-            u16::try_from(a[7usize].count_ones()).unwrap(),
+            a[0usize].count_ones() as u16,
+            a[1usize].count_ones() as u16,
+            a[2usize].count_ones() as u16,
+            a[3usize].count_ones() as u16,
+            a[4usize].count_ones() as u16,
+            a[5usize].count_ones() as u16,
+            a[6usize].count_ones() as u16,
+            a[7usize].count_ones() as u16,
         ]
         .simd_into(self)
     }
     #[inline(always)]
     fn count_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
         [
-            u16::try_from(a[0usize].count_zeros()).unwrap(),
-            u16::try_from(a[1usize].count_zeros()).unwrap(),
-            u16::try_from(a[2usize].count_zeros()).unwrap(),
-            u16::try_from(a[3usize].count_zeros()).unwrap(),
-            u16::try_from(a[4usize].count_zeros()).unwrap(),
-            u16::try_from(a[5usize].count_zeros()).unwrap(),
-            u16::try_from(a[6usize].count_zeros()).unwrap(),
-            u16::try_from(a[7usize].count_zeros()).unwrap(),
+            a[0usize].count_zeros() as u16,
+            a[1usize].count_zeros() as u16,
+            a[2usize].count_zeros() as u16,
+            a[3usize].count_zeros() as u16,
+            a[4usize].count_zeros() as u16,
+            a[5usize].count_zeros() as u16,
+            a[6usize].count_zeros() as u16,
+            a[7usize].count_zeros() as u16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        [
+            a[0usize].leading_ones() as u16,
+            a[1usize].leading_ones() as u16,
+            a[2usize].leading_ones() as u16,
+            a[3usize].leading_ones() as u16,
+            a[4usize].leading_ones() as u16,
+            a[5usize].leading_ones() as u16,
+            a[6usize].leading_ones() as u16,
+            a[7usize].leading_ones() as u16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        [
+            a[0usize].leading_zeros() as u16,
+            a[1usize].leading_zeros() as u16,
+            a[2usize].leading_zeros() as u16,
+            a[3usize].leading_zeros() as u16,
+            a[4usize].leading_zeros() as u16,
+            a[5usize].leading_zeros() as u16,
+            a[6usize].leading_zeros() as u16,
+            a[7usize].leading_zeros() as u16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        [
+            a[0usize].trailing_ones() as u16,
+            a[1usize].trailing_ones() as u16,
+            a[2usize].trailing_ones() as u16,
+            a[3usize].trailing_ones() as u16,
+            a[4usize].trailing_ones() as u16,
+            a[5usize].trailing_ones() as u16,
+            a[6usize].trailing_ones() as u16,
+            a[7usize].trailing_ones() as u16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        [
+            a[0usize].trailing_zeros() as u16,
+            a[1usize].trailing_zeros() as u16,
+            a[2usize].trailing_zeros() as u16,
+            a[3usize].trailing_zeros() as u16,
+            a[4usize].trailing_zeros() as u16,
+            a[5usize].trailing_zeros() as u16,
+            a[6usize].trailing_zeros() as u16,
+            a[7usize].trailing_zeros() as u16,
         ]
         .simd_into(self)
     }
@@ -4607,20 +4895,60 @@ impl Simd for Sse2 {
     #[inline(always)]
     fn count_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
         [
-            a[0usize].count_ones().cast_signed(),
-            a[1usize].count_ones().cast_signed(),
-            a[2usize].count_ones().cast_signed(),
-            a[3usize].count_ones().cast_signed(),
+            a[0usize].count_ones() as i32,
+            a[1usize].count_ones() as i32,
+            a[2usize].count_ones() as i32,
+            a[3usize].count_ones() as i32,
         ]
         .simd_into(self)
     }
     #[inline(always)]
     fn count_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
         [
-            a[0usize].count_zeros().cast_signed(),
-            a[1usize].count_zeros().cast_signed(),
-            a[2usize].count_zeros().cast_signed(),
-            a[3usize].count_zeros().cast_signed(),
+            a[0usize].count_zeros() as i32,
+            a[1usize].count_zeros() as i32,
+            a[2usize].count_zeros() as i32,
+            a[3usize].count_zeros() as i32,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        [
+            a[0usize].leading_ones() as i32,
+            a[1usize].leading_ones() as i32,
+            a[2usize].leading_ones() as i32,
+            a[3usize].leading_ones() as i32,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        [
+            a[0usize].leading_zeros() as i32,
+            a[1usize].leading_zeros() as i32,
+            a[2usize].leading_zeros() as i32,
+            a[3usize].leading_zeros() as i32,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        [
+            a[0usize].trailing_ones() as i32,
+            a[1usize].trailing_ones() as i32,
+            a[2usize].trailing_ones() as i32,
+            a[3usize].trailing_ones() as i32,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        [
+            a[0usize].trailing_zeros() as i32,
+            a[1usize].trailing_zeros() as i32,
+            a[2usize].trailing_zeros() as i32,
+            a[3usize].trailing_zeros() as i32,
         ]
         .simd_into(self)
     }
@@ -5292,6 +5620,46 @@ impl Simd for Sse2 {
             a[1usize].count_zeros(),
             a[2usize].count_zeros(),
             a[3usize].count_zeros(),
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        [
+            a[0usize].leading_ones(),
+            a[1usize].leading_ones(),
+            a[2usize].leading_ones(),
+            a[3usize].leading_ones(),
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        [
+            a[0usize].leading_zeros(),
+            a[1usize].leading_zeros(),
+            a[2usize].leading_zeros(),
+            a[3usize].leading_zeros(),
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        [
+            a[0usize].trailing_ones(),
+            a[1usize].trailing_ones(),
+            a[2usize].trailing_ones(),
+            a[3usize].trailing_ones(),
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        [
+            a[0usize].trailing_zeros(),
+            a[1usize].trailing_zeros(),
+            a[2usize].trailing_zeros(),
+            a[3usize].trailing_zeros(),
         ]
         .simd_into(self)
     }
@@ -6891,17 +7259,45 @@ impl Simd for Sse2 {
     }
     #[inline(always)]
     fn count_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
-        [
-            i64::from(a[0usize].count_ones()),
-            i64::from(a[1usize].count_ones()),
-        ]
-        .simd_into(self)
+        [a[0usize].count_ones() as i64, a[1usize].count_ones() as i64].simd_into(self)
     }
     #[inline(always)]
     fn count_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
         [
-            i64::from(a[0usize].count_zeros()),
-            i64::from(a[1usize].count_zeros()),
+            a[0usize].count_zeros() as i64,
+            a[1usize].count_zeros() as i64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        [
+            a[0usize].leading_ones() as i64,
+            a[1usize].leading_ones() as i64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        [
+            a[0usize].leading_zeros() as i64,
+            a[1usize].leading_zeros() as i64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        [
+            a[0usize].trailing_ones() as i64,
+            a[1usize].trailing_ones() as i64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        [
+            a[0usize].trailing_zeros() as i64,
+            a[1usize].trailing_zeros() as i64,
         ]
         .simd_into(self)
     }
@@ -7410,17 +7806,45 @@ impl Simd for Sse2 {
     }
     #[inline(always)]
     fn count_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
-        [
-            u64::from(a[0usize].count_ones()),
-            u64::from(a[1usize].count_ones()),
-        ]
-        .simd_into(self)
+        [a[0usize].count_ones() as u64, a[1usize].count_ones() as u64].simd_into(self)
     }
     #[inline(always)]
     fn count_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
         [
-            u64::from(a[0usize].count_zeros()),
-            u64::from(a[1usize].count_zeros()),
+            a[0usize].count_zeros() as u64,
+            a[1usize].count_zeros() as u64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        [
+            a[0usize].leading_ones() as u64,
+            a[1usize].leading_ones() as u64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        [
+            a[0usize].leading_zeros() as u64,
+            a[1usize].leading_zeros() as u64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        [
+            a[0usize].trailing_ones() as u64,
+            a[1usize].trailing_ones() as u64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        [
+            a[0usize].trailing_zeros() as u64,
+            a[1usize].trailing_zeros() as u64,
         ]
         .simd_into(self)
     }

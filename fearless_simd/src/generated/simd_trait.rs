@@ -545,6 +545,14 @@ pub trait Simd:
     fn count_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self>;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self>;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self>;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self>;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self>;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self>;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes_i8x16(self, a: i8x16<Self>) -> i8x16<Self>;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]
@@ -710,6 +718,14 @@ pub trait Simd:
     fn count_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self>;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self>;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self>;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self>;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self>;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self>;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes_u8x16(self, a: u8x16<Self>) -> u8x16<Self>;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]
@@ -951,6 +967,14 @@ pub trait Simd:
     fn count_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self>;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self>;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self>;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self>;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self>;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self>;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes_i16x8(self, a: i16x8<Self>) -> i16x8<Self>;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]
@@ -1145,6 +1169,14 @@ pub trait Simd:
     fn count_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self>;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self>;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self>;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self>;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self>;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self>;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes_u16x8(self, a: u16x8<Self>) -> u16x8<Self>;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]
@@ -1394,6 +1426,14 @@ pub trait Simd:
     fn count_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self>;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self>;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self>;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self>;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self>;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self>;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes_i32x4(self, a: i32x4<Self>) -> i32x4<Self>;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]
@@ -1590,6 +1630,14 @@ pub trait Simd:
     fn count_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self>;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self>;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self>;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self>;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self>;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self>;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes_u32x4(self, a: u32x4<Self>) -> u32x4<Self>;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]
@@ -2056,6 +2104,14 @@ pub trait Simd:
     fn count_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self>;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self>;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self>;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self>;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self>;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self>;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes_i64x2(self, a: i64x2<Self>) -> i64x2<Self>;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]
@@ -2242,6 +2298,14 @@ pub trait Simd:
     fn count_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self>;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self>;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self>;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self>;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self>;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self>;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes_u64x2(self, a: u64x2<Self>) -> u64x2<Self>;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]
@@ -2986,6 +3050,30 @@ pub trait Simd:
         let (a0, a1) = self.split_i8x32(a);
         self.combine_i8x16(self.count_zeros_i8x16(a0), self.count_zeros_i8x16(a1))
     }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
+        let (a0, a1) = self.split_i8x32(a);
+        self.combine_i8x16(self.leading_ones_i8x16(a0), self.leading_ones_i8x16(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
+        let (a0, a1) = self.split_i8x32(a);
+        self.combine_i8x16(self.leading_zeros_i8x16(a0), self.leading_zeros_i8x16(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
+        let (a0, a1) = self.split_i8x32(a);
+        self.combine_i8x16(self.trailing_ones_i8x16(a0), self.trailing_ones_i8x16(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
+        let (a0, a1) = self.split_i8x32(a);
+        self.combine_i8x16(self.trailing_zeros_i8x16(a0), self.trailing_zeros_i8x16(a1))
+    }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
     fn swap_bytes_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
@@ -3389,6 +3477,30 @@ pub trait Simd:
     fn count_zeros_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
         let (a0, a1) = self.split_u8x32(a);
         self.combine_u8x16(self.count_zeros_u8x16(a0), self.count_zeros_u8x16(a1))
+    }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
+        let (a0, a1) = self.split_u8x32(a);
+        self.combine_u8x16(self.leading_ones_u8x16(a0), self.leading_ones_u8x16(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
+        let (a0, a1) = self.split_u8x32(a);
+        self.combine_u8x16(self.leading_zeros_u8x16(a0), self.leading_zeros_u8x16(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
+        let (a0, a1) = self.split_u8x32(a);
+        self.combine_u8x16(self.trailing_ones_u8x16(a0), self.trailing_ones_u8x16(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
+        let (a0, a1) = self.split_u8x32(a);
+        self.combine_u8x16(self.trailing_zeros_u8x16(a0), self.trailing_zeros_u8x16(a1))
     }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
@@ -3945,6 +4057,30 @@ pub trait Simd:
         let (a0, a1) = self.split_i16x16(a);
         self.combine_i16x8(self.count_zeros_i16x8(a0), self.count_zeros_i16x8(a1))
     }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
+        let (a0, a1) = self.split_i16x16(a);
+        self.combine_i16x8(self.leading_ones_i16x8(a0), self.leading_ones_i16x8(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
+        let (a0, a1) = self.split_i16x16(a);
+        self.combine_i16x8(self.leading_zeros_i16x8(a0), self.leading_zeros_i16x8(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
+        let (a0, a1) = self.split_i16x16(a);
+        self.combine_i16x8(self.trailing_ones_i16x8(a0), self.trailing_ones_i16x8(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
+        let (a0, a1) = self.split_i16x16(a);
+        self.combine_i16x8(self.trailing_zeros_i16x8(a0), self.trailing_zeros_i16x8(a1))
+    }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
     fn swap_bytes_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
@@ -4394,6 +4530,30 @@ pub trait Simd:
     fn count_zeros_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
         let (a0, a1) = self.split_u16x16(a);
         self.combine_u16x8(self.count_zeros_u16x8(a0), self.count_zeros_u16x8(a1))
+    }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
+        let (a0, a1) = self.split_u16x16(a);
+        self.combine_u16x8(self.leading_ones_u16x8(a0), self.leading_ones_u16x8(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
+        let (a0, a1) = self.split_u16x16(a);
+        self.combine_u16x8(self.leading_zeros_u16x8(a0), self.leading_zeros_u16x8(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
+        let (a0, a1) = self.split_u16x16(a);
+        self.combine_u16x8(self.trailing_ones_u16x8(a0), self.trailing_ones_u16x8(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
+        let (a0, a1) = self.split_u16x16(a);
+        self.combine_u16x8(self.trailing_zeros_u16x8(a0), self.trailing_zeros_u16x8(a1))
     }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
@@ -4980,6 +5140,30 @@ pub trait Simd:
         let (a0, a1) = self.split_i32x8(a);
         self.combine_i32x4(self.count_zeros_i32x4(a0), self.count_zeros_i32x4(a1))
     }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
+        let (a0, a1) = self.split_i32x8(a);
+        self.combine_i32x4(self.leading_ones_i32x4(a0), self.leading_ones_i32x4(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
+        let (a0, a1) = self.split_i32x8(a);
+        self.combine_i32x4(self.leading_zeros_i32x4(a0), self.leading_zeros_i32x4(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
+        let (a0, a1) = self.split_i32x8(a);
+        self.combine_i32x4(self.trailing_ones_i32x4(a0), self.trailing_ones_i32x4(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
+        let (a0, a1) = self.split_i32x8(a);
+        self.combine_i32x4(self.trailing_zeros_i32x4(a0), self.trailing_zeros_i32x4(a1))
+    }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
     fn swap_bytes_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
@@ -5431,6 +5615,30 @@ pub trait Simd:
     fn count_zeros_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
         let (a0, a1) = self.split_u32x8(a);
         self.combine_u32x4(self.count_zeros_u32x4(a0), self.count_zeros_u32x4(a1))
+    }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
+        let (a0, a1) = self.split_u32x8(a);
+        self.combine_u32x4(self.leading_ones_u32x4(a0), self.leading_ones_u32x4(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
+        let (a0, a1) = self.split_u32x8(a);
+        self.combine_u32x4(self.leading_zeros_u32x4(a0), self.leading_zeros_u32x4(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
+        let (a0, a1) = self.split_u32x8(a);
+        self.combine_u32x4(self.trailing_ones_u32x4(a0), self.trailing_ones_u32x4(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
+        let (a0, a1) = self.split_u32x8(a);
+        self.combine_u32x4(self.trailing_zeros_u32x4(a0), self.trailing_zeros_u32x4(a1))
     }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
@@ -6522,6 +6730,30 @@ pub trait Simd:
         let (a0, a1) = self.split_i64x4(a);
         self.combine_i64x2(self.count_zeros_i64x2(a0), self.count_zeros_i64x2(a1))
     }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
+        let (a0, a1) = self.split_i64x4(a);
+        self.combine_i64x2(self.leading_ones_i64x2(a0), self.leading_ones_i64x2(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
+        let (a0, a1) = self.split_i64x4(a);
+        self.combine_i64x2(self.leading_zeros_i64x2(a0), self.leading_zeros_i64x2(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
+        let (a0, a1) = self.split_i64x4(a);
+        self.combine_i64x2(self.trailing_ones_i64x2(a0), self.trailing_ones_i64x2(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
+        let (a0, a1) = self.split_i64x4(a);
+        self.combine_i64x2(self.trailing_zeros_i64x2(a0), self.trailing_zeros_i64x2(a1))
+    }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
     fn swap_bytes_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
@@ -6922,6 +7154,30 @@ pub trait Simd:
     fn count_zeros_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
         let (a0, a1) = self.split_u64x4(a);
         self.combine_u64x2(self.count_zeros_u64x2(a0), self.count_zeros_u64x2(a1))
+    }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
+        let (a0, a1) = self.split_u64x4(a);
+        self.combine_u64x2(self.leading_ones_u64x2(a0), self.leading_ones_u64x2(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
+        let (a0, a1) = self.split_u64x4(a);
+        self.combine_u64x2(self.leading_zeros_u64x2(a0), self.leading_zeros_u64x2(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
+        let (a0, a1) = self.split_u64x4(a);
+        self.combine_u64x2(self.trailing_ones_u64x2(a0), self.trailing_ones_u64x2(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
+        let (a0, a1) = self.split_u64x4(a);
+        self.combine_u64x2(self.trailing_zeros_u64x2(a0), self.trailing_zeros_u64x2(a1))
     }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
@@ -7944,6 +8200,30 @@ pub trait Simd:
         let (a0, a1) = self.split_i8x64(a);
         self.combine_i8x32(self.count_zeros_i8x32(a0), self.count_zeros_i8x32(a1))
     }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_i8x64(self, a: i8x64<Self>) -> i8x64<Self> {
+        let (a0, a1) = self.split_i8x64(a);
+        self.combine_i8x32(self.leading_ones_i8x32(a0), self.leading_ones_i8x32(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_i8x64(self, a: i8x64<Self>) -> i8x64<Self> {
+        let (a0, a1) = self.split_i8x64(a);
+        self.combine_i8x32(self.leading_zeros_i8x32(a0), self.leading_zeros_i8x32(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_i8x64(self, a: i8x64<Self>) -> i8x64<Self> {
+        let (a0, a1) = self.split_i8x64(a);
+        self.combine_i8x32(self.trailing_ones_i8x32(a0), self.trailing_ones_i8x32(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_i8x64(self, a: i8x64<Self>) -> i8x64<Self> {
+        let (a0, a1) = self.split_i8x64(a);
+        self.combine_i8x32(self.trailing_zeros_i8x32(a0), self.trailing_zeros_i8x32(a1))
+    }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
     fn swap_bytes_i8x64(self, a: i8x64<Self>) -> i8x64<Self> {
@@ -8345,6 +8625,30 @@ pub trait Simd:
     fn count_zeros_u8x64(self, a: u8x64<Self>) -> u8x64<Self> {
         let (a0, a1) = self.split_u8x64(a);
         self.combine_u8x32(self.count_zeros_u8x32(a0), self.count_zeros_u8x32(a1))
+    }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_u8x64(self, a: u8x64<Self>) -> u8x64<Self> {
+        let (a0, a1) = self.split_u8x64(a);
+        self.combine_u8x32(self.leading_ones_u8x32(a0), self.leading_ones_u8x32(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_u8x64(self, a: u8x64<Self>) -> u8x64<Self> {
+        let (a0, a1) = self.split_u8x64(a);
+        self.combine_u8x32(self.leading_zeros_u8x32(a0), self.leading_zeros_u8x32(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_u8x64(self, a: u8x64<Self>) -> u8x64<Self> {
+        let (a0, a1) = self.split_u8x64(a);
+        self.combine_u8x32(self.trailing_ones_u8x32(a0), self.trailing_ones_u8x32(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_u8x64(self, a: u8x64<Self>) -> u8x64<Self> {
+        let (a0, a1) = self.split_u8x64(a);
+        self.combine_u8x32(self.trailing_zeros_u8x32(a0), self.trailing_zeros_u8x32(a1))
     }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
@@ -8897,6 +9201,33 @@ pub trait Simd:
         let (a0, a1) = self.split_i16x32(a);
         self.combine_i16x16(self.count_zeros_i16x16(a0), self.count_zeros_i16x16(a1))
     }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_i16x32(self, a: i16x32<Self>) -> i16x32<Self> {
+        let (a0, a1) = self.split_i16x32(a);
+        self.combine_i16x16(self.leading_ones_i16x16(a0), self.leading_ones_i16x16(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_i16x32(self, a: i16x32<Self>) -> i16x32<Self> {
+        let (a0, a1) = self.split_i16x32(a);
+        self.combine_i16x16(self.leading_zeros_i16x16(a0), self.leading_zeros_i16x16(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_i16x32(self, a: i16x32<Self>) -> i16x32<Self> {
+        let (a0, a1) = self.split_i16x32(a);
+        self.combine_i16x16(self.trailing_ones_i16x16(a0), self.trailing_ones_i16x16(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_i16x32(self, a: i16x32<Self>) -> i16x32<Self> {
+        let (a0, a1) = self.split_i16x32(a);
+        self.combine_i16x16(
+            self.trailing_zeros_i16x16(a0),
+            self.trailing_zeros_i16x16(a1),
+        )
+    }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
     fn swap_bytes_i16x32(self, a: i16x32<Self>) -> i16x32<Self> {
@@ -9350,6 +9681,33 @@ pub trait Simd:
     fn count_zeros_u16x32(self, a: u16x32<Self>) -> u16x32<Self> {
         let (a0, a1) = self.split_u16x32(a);
         self.combine_u16x16(self.count_zeros_u16x16(a0), self.count_zeros_u16x16(a1))
+    }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_u16x32(self, a: u16x32<Self>) -> u16x32<Self> {
+        let (a0, a1) = self.split_u16x32(a);
+        self.combine_u16x16(self.leading_ones_u16x16(a0), self.leading_ones_u16x16(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_u16x32(self, a: u16x32<Self>) -> u16x32<Self> {
+        let (a0, a1) = self.split_u16x32(a);
+        self.combine_u16x16(self.leading_zeros_u16x16(a0), self.leading_zeros_u16x16(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_u16x32(self, a: u16x32<Self>) -> u16x32<Self> {
+        let (a0, a1) = self.split_u16x32(a);
+        self.combine_u16x16(self.trailing_ones_u16x16(a0), self.trailing_ones_u16x16(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_u16x32(self, a: u16x32<Self>) -> u16x32<Self> {
+        let (a0, a1) = self.split_u16x32(a);
+        self.combine_u16x16(
+            self.trailing_zeros_u16x16(a0),
+            self.trailing_zeros_u16x16(a1),
+        )
     }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
@@ -9945,6 +10303,30 @@ pub trait Simd:
         let (a0, a1) = self.split_i32x16(a);
         self.combine_i32x8(self.count_zeros_i32x8(a0), self.count_zeros_i32x8(a1))
     }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_i32x16(self, a: i32x16<Self>) -> i32x16<Self> {
+        let (a0, a1) = self.split_i32x16(a);
+        self.combine_i32x8(self.leading_ones_i32x8(a0), self.leading_ones_i32x8(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_i32x16(self, a: i32x16<Self>) -> i32x16<Self> {
+        let (a0, a1) = self.split_i32x16(a);
+        self.combine_i32x8(self.leading_zeros_i32x8(a0), self.leading_zeros_i32x8(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_i32x16(self, a: i32x16<Self>) -> i32x16<Self> {
+        let (a0, a1) = self.split_i32x16(a);
+        self.combine_i32x8(self.trailing_ones_i32x8(a0), self.trailing_ones_i32x8(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_i32x16(self, a: i32x16<Self>) -> i32x16<Self> {
+        let (a0, a1) = self.split_i32x16(a);
+        self.combine_i32x8(self.trailing_zeros_i32x8(a0), self.trailing_zeros_i32x8(a1))
+    }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
     fn swap_bytes_i32x16(self, a: i32x16<Self>) -> i32x16<Self> {
@@ -10398,6 +10780,30 @@ pub trait Simd:
     fn count_zeros_u32x16(self, a: u32x16<Self>) -> u32x16<Self> {
         let (a0, a1) = self.split_u32x16(a);
         self.combine_u32x8(self.count_zeros_u32x8(a0), self.count_zeros_u32x8(a1))
+    }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_u32x16(self, a: u32x16<Self>) -> u32x16<Self> {
+        let (a0, a1) = self.split_u32x16(a);
+        self.combine_u32x8(self.leading_ones_u32x8(a0), self.leading_ones_u32x8(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_u32x16(self, a: u32x16<Self>) -> u32x16<Self> {
+        let (a0, a1) = self.split_u32x16(a);
+        self.combine_u32x8(self.leading_zeros_u32x8(a0), self.leading_zeros_u32x8(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_u32x16(self, a: u32x16<Self>) -> u32x16<Self> {
+        let (a0, a1) = self.split_u32x16(a);
+        self.combine_u32x8(self.trailing_ones_u32x8(a0), self.trailing_ones_u32x8(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_u32x16(self, a: u32x16<Self>) -> u32x16<Self> {
+        let (a0, a1) = self.split_u32x16(a);
+        self.combine_u32x8(self.trailing_zeros_u32x8(a0), self.trailing_zeros_u32x8(a1))
     }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
@@ -11483,6 +11889,30 @@ pub trait Simd:
         let (a0, a1) = self.split_i64x8(a);
         self.combine_i64x4(self.count_zeros_i64x4(a0), self.count_zeros_i64x4(a1))
     }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_i64x8(self, a: i64x8<Self>) -> i64x8<Self> {
+        let (a0, a1) = self.split_i64x8(a);
+        self.combine_i64x4(self.leading_ones_i64x4(a0), self.leading_ones_i64x4(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_i64x8(self, a: i64x8<Self>) -> i64x8<Self> {
+        let (a0, a1) = self.split_i64x8(a);
+        self.combine_i64x4(self.leading_zeros_i64x4(a0), self.leading_zeros_i64x4(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_i64x8(self, a: i64x8<Self>) -> i64x8<Self> {
+        let (a0, a1) = self.split_i64x8(a);
+        self.combine_i64x4(self.trailing_ones_i64x4(a0), self.trailing_ones_i64x4(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_i64x8(self, a: i64x8<Self>) -> i64x8<Self> {
+        let (a0, a1) = self.split_i64x8(a);
+        self.combine_i64x4(self.trailing_zeros_i64x4(a0), self.trailing_zeros_i64x4(a1))
+    }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
     fn swap_bytes_i64x8(self, a: i64x8<Self>) -> i64x8<Self> {
@@ -11881,6 +12311,30 @@ pub trait Simd:
     fn count_zeros_u64x8(self, a: u64x8<Self>) -> u64x8<Self> {
         let (a0, a1) = self.split_u64x8(a);
         self.combine_u64x4(self.count_zeros_u64x4(a0), self.count_zeros_u64x4(a1))
+    }
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_ones_u64x8(self, a: u64x8<Self>) -> u64x8<Self> {
+        let (a0, a1) = self.split_u64x8(a);
+        self.combine_u64x4(self.leading_ones_u64x4(a0), self.leading_ones_u64x4(a1))
+    }
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn leading_zeros_u64x8(self, a: u64x8<Self>) -> u64x8<Self> {
+        let (a0, a1) = self.split_u64x8(a);
+        self.combine_u64x4(self.leading_zeros_u64x4(a0), self.leading_zeros_u64x4(a1))
+    }
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_ones_u64x8(self, a: u64x8<Self>) -> u64x8<Self> {
+        let (a0, a1) = self.split_u64x8(a);
+        self.combine_u64x4(self.trailing_ones_u64x4(a0), self.trailing_ones_u64x4(a1))
+    }
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    #[inline(always)]
+    fn trailing_zeros_u64x8(self, a: u64x8<Self>) -> u64x8<Self> {
+        let (a0, a1) = self.split_u64x8(a);
+        self.combine_u64x4(self.trailing_zeros_u64x4(a0), self.trailing_zeros_u64x4(a1))
     }
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     #[inline(always)]
@@ -13273,6 +13727,14 @@ pub trait SimdInt<S: Simd>:
     fn count_ones(self) -> Self;
     #[doc = "Return the number of zeros in the binary representation of each element."]
     fn count_zeros(self) -> Self;
+    #[doc = "Return the number of leading ones in the binary representation of each element."]
+    fn leading_ones(self) -> Self;
+    #[doc = "Return the number of leading zeros in the binary representation of each element."]
+    fn leading_zeros(self) -> Self;
+    #[doc = "Return the number of trailing ones in the binary representation of each element."]
+    fn trailing_ones(self) -> Self;
+    #[doc = "Return the number of trailing zeros in the binary representation of each element."]
+    fn trailing_zeros(self) -> Self;
     #[doc = "Reverses the byte order of the integer.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet a = u16x8::from_slice(simd, &[0x00_01, 0x02_03, 0x04_05, 0x06_07, 0x08_09, 0x0A_0B, 0x0C_0D, 0x0E_0F]);\nassert_eq!(*a.swap_bytes(), [0x01_00, 0x03_02, 0x05_04, 0x07_06, 0x09_08, 0x0B_0A, 0x0D_0C, 0x0F_0E]);\n\nlet b = u32x4::from_slice(simd, &[0x00_01_02_03, 0x04_05_06_07, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*b.swap_bytes(), [0x03_02_01_00, 0x07_06_05_04, 0x0B_0A_09_08, 0x0F_0E_0D_0C]);\n\nlet c = u64x2::from_slice(simd, &[0x00_01_02_03_04_05_06_07, 0x08_09_0A_0B_0C_0D_0E_0F]);\nassert_eq!(*c.swap_bytes(), [0x07_06_05_04_03_02_01_00, 0x0F_0E_0D_0C_0B_0A_09_08]);\n# });\n```"]
     fn swap_bytes(self) -> Self;
     #[doc = "Reverses the order bits in an integer. I.e. the least significant bit becomes the most significant bit and vice versa.\n\n# Examples\n\n```\n# use fearless_simd::*;\n# dispatch!(Level::new(), simd => {\nlet i = u32x4::from_slice(simd, &[0x01_23_45_67, 0x89_AB_CD_EF, 0x08_09_0A_0B, 0x0C_0D_0E_0F]);\nassert_eq!(*i.reverse_bits(), [0xE6_A2_C4_80, 0xF7_B3_D5_91, 0xD0_50_90_10, 0xF0_70_B0_30]);\n# });\n```"]

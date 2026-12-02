@@ -955,6 +955,62 @@ impl Simd for Avx2 {
         self.count_ones_i8x16(self.not_i8x16(a))
     }
     #[inline(always)]
+    fn leading_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        [
+            a[0usize].leading_ones() as i8,
+            a[1usize].leading_ones() as i8,
+            a[2usize].leading_ones() as i8,
+            a[3usize].leading_ones() as i8,
+            a[4usize].leading_ones() as i8,
+            a[5usize].leading_ones() as i8,
+            a[6usize].leading_ones() as i8,
+            a[7usize].leading_ones() as i8,
+            a[8usize].leading_ones() as i8,
+            a[9usize].leading_ones() as i8,
+            a[10usize].leading_ones() as i8,
+            a[11usize].leading_ones() as i8,
+            a[12usize].leading_ones() as i8,
+            a[13usize].leading_ones() as i8,
+            a[14usize].leading_ones() as i8,
+            a[15usize].leading_ones() as i8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        [
+            a[0usize].leading_zeros() as i8,
+            a[1usize].leading_zeros() as i8,
+            a[2usize].leading_zeros() as i8,
+            a[3usize].leading_zeros() as i8,
+            a[4usize].leading_zeros() as i8,
+            a[5usize].leading_zeros() as i8,
+            a[6usize].leading_zeros() as i8,
+            a[7usize].leading_zeros() as i8,
+            a[8usize].leading_zeros() as i8,
+            a[9usize].leading_zeros() as i8,
+            a[10usize].leading_zeros() as i8,
+            a[11usize].leading_zeros() as i8,
+            a[12usize].leading_zeros() as i8,
+            a[13usize].leading_zeros() as i8,
+            a[14usize].leading_zeros() as i8,
+            a[15usize].leading_zeros() as i8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        self.count_ones_i8x16(
+            self.and_i8x16(a, self.sub_i8x16(self.not_i8x16(a), self.splat_i8x16(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        self.count_ones_i8x16(
+            self.and_i8x16(self.not_i8x16(a), self.sub_i8x16(a, self.splat_i8x16(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
         a
     }
@@ -1767,6 +1823,62 @@ impl Simd for Avx2 {
     #[inline(always)]
     fn count_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
         self.count_ones_u8x16(self.not_u8x16(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        [
+            a[0usize].leading_ones() as u8,
+            a[1usize].leading_ones() as u8,
+            a[2usize].leading_ones() as u8,
+            a[3usize].leading_ones() as u8,
+            a[4usize].leading_ones() as u8,
+            a[5usize].leading_ones() as u8,
+            a[6usize].leading_ones() as u8,
+            a[7usize].leading_ones() as u8,
+            a[8usize].leading_ones() as u8,
+            a[9usize].leading_ones() as u8,
+            a[10usize].leading_ones() as u8,
+            a[11usize].leading_ones() as u8,
+            a[12usize].leading_ones() as u8,
+            a[13usize].leading_ones() as u8,
+            a[14usize].leading_ones() as u8,
+            a[15usize].leading_ones() as u8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        [
+            a[0usize].leading_zeros() as u8,
+            a[1usize].leading_zeros() as u8,
+            a[2usize].leading_zeros() as u8,
+            a[3usize].leading_zeros() as u8,
+            a[4usize].leading_zeros() as u8,
+            a[5usize].leading_zeros() as u8,
+            a[6usize].leading_zeros() as u8,
+            a[7usize].leading_zeros() as u8,
+            a[8usize].leading_zeros() as u8,
+            a[9usize].leading_zeros() as u8,
+            a[10usize].leading_zeros() as u8,
+            a[11usize].leading_zeros() as u8,
+            a[12usize].leading_zeros() as u8,
+            a[13usize].leading_zeros() as u8,
+            a[14usize].leading_zeros() as u8,
+            a[15usize].leading_zeros() as u8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        self.count_ones_u8x16(
+            self.and_u8x16(a, self.sub_u8x16(self.not_u8x16(a), self.splat_u8x16(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        self.count_ones_u8x16(
+            self.and_u8x16(self.not_u8x16(a), self.sub_u8x16(a, self.splat_u8x16(1))),
+        )
     }
     #[inline(always)]
     fn swap_bytes_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
@@ -2678,6 +2790,46 @@ impl Simd for Avx2 {
         self.count_ones_i16x8(self.not_i16x8(a))
     }
     #[inline(always)]
+    fn leading_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        [
+            a[0usize].leading_ones() as i16,
+            a[1usize].leading_ones() as i16,
+            a[2usize].leading_ones() as i16,
+            a[3usize].leading_ones() as i16,
+            a[4usize].leading_ones() as i16,
+            a[5usize].leading_ones() as i16,
+            a[6usize].leading_ones() as i16,
+            a[7usize].leading_ones() as i16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        [
+            a[0usize].leading_zeros() as i16,
+            a[1usize].leading_zeros() as i16,
+            a[2usize].leading_zeros() as i16,
+            a[3usize].leading_zeros() as i16,
+            a[4usize].leading_zeros() as i16,
+            a[5usize].leading_zeros() as i16,
+            a[6usize].leading_zeros() as i16,
+            a[7usize].leading_zeros() as i16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        self.count_ones_i16x8(
+            self.and_i16x8(a, self.sub_i16x8(self.not_i16x8(a), self.splat_i16x8(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        self.count_ones_i16x8(
+            self.and_i16x8(self.not_i16x8(a), self.sub_i16x8(a, self.splat_i16x8(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
         let indexes =
             <u8x16<Self>>::simd_from(self, [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14]);
@@ -3352,6 +3504,46 @@ impl Simd for Avx2 {
     #[inline(always)]
     fn count_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
         self.count_ones_u16x8(self.not_u16x8(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        [
+            a[0usize].leading_ones() as u16,
+            a[1usize].leading_ones() as u16,
+            a[2usize].leading_ones() as u16,
+            a[3usize].leading_ones() as u16,
+            a[4usize].leading_ones() as u16,
+            a[5usize].leading_ones() as u16,
+            a[6usize].leading_ones() as u16,
+            a[7usize].leading_ones() as u16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        [
+            a[0usize].leading_zeros() as u16,
+            a[1usize].leading_zeros() as u16,
+            a[2usize].leading_zeros() as u16,
+            a[3usize].leading_zeros() as u16,
+            a[4usize].leading_zeros() as u16,
+            a[5usize].leading_zeros() as u16,
+            a[6usize].leading_zeros() as u16,
+            a[7usize].leading_zeros() as u16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        self.count_ones_u16x8(
+            self.and_u16x8(a, self.sub_u16x8(self.not_u16x8(a), self.splat_u16x8(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        self.count_ones_u16x8(
+            self.and_u16x8(self.not_u16x8(a), self.sub_u16x8(a, self.splat_u16x8(1))),
+        )
     }
     #[inline(always)]
     fn swap_bytes_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
@@ -4284,6 +4476,38 @@ impl Simd for Avx2 {
         self.count_ones_i32x4(self.not_i32x4(a))
     }
     #[inline(always)]
+    fn leading_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        [
+            a[0usize].leading_ones() as i32,
+            a[1usize].leading_ones() as i32,
+            a[2usize].leading_ones() as i32,
+            a[3usize].leading_ones() as i32,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        [
+            a[0usize].leading_zeros() as i32,
+            a[1usize].leading_zeros() as i32,
+            a[2usize].leading_zeros() as i32,
+            a[3usize].leading_zeros() as i32,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        self.count_ones_i32x4(
+            self.and_i32x4(a, self.sub_i32x4(self.not_i32x4(a), self.splat_i32x4(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        self.count_ones_i32x4(
+            self.and_i32x4(self.not_i32x4(a), self.sub_i32x4(a, self.splat_i32x4(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
         let indexes =
             <u8x16<Self>>::simd_from(self, [3, 2, 1, 0, 7, 6, 5, 4, 11, 10, 9, 8, 15, 14, 13, 12]);
@@ -4940,6 +5164,38 @@ impl Simd for Avx2 {
     #[inline(always)]
     fn count_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
         self.count_ones_u32x4(self.not_u32x4(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        [
+            a[0usize].leading_ones(),
+            a[1usize].leading_ones(),
+            a[2usize].leading_ones(),
+            a[3usize].leading_ones(),
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        [
+            a[0usize].leading_zeros(),
+            a[1usize].leading_zeros(),
+            a[2usize].leading_zeros(),
+            a[3usize].leading_zeros(),
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        self.count_ones_u32x4(
+            self.and_u32x4(a, self.sub_u32x4(self.not_u32x4(a), self.splat_u32x4(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        self.count_ones_u32x4(
+            self.and_u32x4(self.not_u32x4(a), self.sub_u32x4(a, self.splat_u32x4(1))),
+        )
     }
     #[inline(always)]
     fn swap_bytes_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
@@ -6552,6 +6808,34 @@ impl Simd for Avx2 {
         self.count_ones_i64x2(self.not_i64x2(a))
     }
     #[inline(always)]
+    fn leading_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        [
+            a[0usize].leading_ones() as i64,
+            a[1usize].leading_ones() as i64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        [
+            a[0usize].leading_zeros() as i64,
+            a[1usize].leading_zeros() as i64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        self.count_ones_i64x2(
+            self.and_i64x2(a, self.sub_i64x2(self.not_i64x2(a), self.splat_i64x2(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        self.count_ones_i64x2(
+            self.and_i64x2(self.not_i64x2(a), self.sub_i64x2(a, self.splat_i64x2(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
         let indexes =
             <u8x16<Self>>::simd_from(self, [7, 6, 5, 4, 3, 2, 1, 0, 15, 14, 13, 12, 11, 10, 9, 8]);
@@ -7159,6 +7443,34 @@ impl Simd for Avx2 {
     #[inline(always)]
     fn count_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
         self.count_ones_u64x2(self.not_u64x2(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        [
+            a[0usize].leading_ones() as u64,
+            a[1usize].leading_ones() as u64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        [
+            a[0usize].leading_zeros() as u64,
+            a[1usize].leading_zeros() as u64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        self.count_ones_u64x2(
+            self.and_u64x2(a, self.sub_u64x2(self.not_u64x2(a), self.splat_u64x2(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        self.count_ones_u64x2(
+            self.and_u64x2(self.not_u64x2(a), self.sub_u64x2(a, self.splat_u64x2(1))),
+        )
     }
     #[inline(always)]
     fn swap_bytes_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
@@ -8708,6 +9020,94 @@ impl Simd for Avx2 {
         self.count_ones_i8x32(self.not_i8x32(a))
     }
     #[inline(always)]
+    fn leading_ones_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
+        [
+            a[0usize].leading_ones() as i8,
+            a[1usize].leading_ones() as i8,
+            a[2usize].leading_ones() as i8,
+            a[3usize].leading_ones() as i8,
+            a[4usize].leading_ones() as i8,
+            a[5usize].leading_ones() as i8,
+            a[6usize].leading_ones() as i8,
+            a[7usize].leading_ones() as i8,
+            a[8usize].leading_ones() as i8,
+            a[9usize].leading_ones() as i8,
+            a[10usize].leading_ones() as i8,
+            a[11usize].leading_ones() as i8,
+            a[12usize].leading_ones() as i8,
+            a[13usize].leading_ones() as i8,
+            a[14usize].leading_ones() as i8,
+            a[15usize].leading_ones() as i8,
+            a[16usize].leading_ones() as i8,
+            a[17usize].leading_ones() as i8,
+            a[18usize].leading_ones() as i8,
+            a[19usize].leading_ones() as i8,
+            a[20usize].leading_ones() as i8,
+            a[21usize].leading_ones() as i8,
+            a[22usize].leading_ones() as i8,
+            a[23usize].leading_ones() as i8,
+            a[24usize].leading_ones() as i8,
+            a[25usize].leading_ones() as i8,
+            a[26usize].leading_ones() as i8,
+            a[27usize].leading_ones() as i8,
+            a[28usize].leading_ones() as i8,
+            a[29usize].leading_ones() as i8,
+            a[30usize].leading_ones() as i8,
+            a[31usize].leading_ones() as i8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
+        [
+            a[0usize].leading_zeros() as i8,
+            a[1usize].leading_zeros() as i8,
+            a[2usize].leading_zeros() as i8,
+            a[3usize].leading_zeros() as i8,
+            a[4usize].leading_zeros() as i8,
+            a[5usize].leading_zeros() as i8,
+            a[6usize].leading_zeros() as i8,
+            a[7usize].leading_zeros() as i8,
+            a[8usize].leading_zeros() as i8,
+            a[9usize].leading_zeros() as i8,
+            a[10usize].leading_zeros() as i8,
+            a[11usize].leading_zeros() as i8,
+            a[12usize].leading_zeros() as i8,
+            a[13usize].leading_zeros() as i8,
+            a[14usize].leading_zeros() as i8,
+            a[15usize].leading_zeros() as i8,
+            a[16usize].leading_zeros() as i8,
+            a[17usize].leading_zeros() as i8,
+            a[18usize].leading_zeros() as i8,
+            a[19usize].leading_zeros() as i8,
+            a[20usize].leading_zeros() as i8,
+            a[21usize].leading_zeros() as i8,
+            a[22usize].leading_zeros() as i8,
+            a[23usize].leading_zeros() as i8,
+            a[24usize].leading_zeros() as i8,
+            a[25usize].leading_zeros() as i8,
+            a[26usize].leading_zeros() as i8,
+            a[27usize].leading_zeros() as i8,
+            a[28usize].leading_zeros() as i8,
+            a[29usize].leading_zeros() as i8,
+            a[30usize].leading_zeros() as i8,
+            a[31usize].leading_zeros() as i8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
+        self.count_ones_i8x32(
+            self.and_i8x32(a, self.sub_i8x32(self.not_i8x32(a), self.splat_i8x32(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
+        self.count_ones_i8x32(
+            self.and_i8x32(self.not_i8x32(a), self.sub_i8x32(a, self.splat_i8x32(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_i8x32(self, a: i8x32<Self>) -> i8x32<Self> {
         a
     }
@@ -9630,6 +10030,94 @@ impl Simd for Avx2 {
         self.count_ones_u8x32(self.not_u8x32(a))
     }
     #[inline(always)]
+    fn leading_ones_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
+        [
+            a[0usize].leading_ones() as u8,
+            a[1usize].leading_ones() as u8,
+            a[2usize].leading_ones() as u8,
+            a[3usize].leading_ones() as u8,
+            a[4usize].leading_ones() as u8,
+            a[5usize].leading_ones() as u8,
+            a[6usize].leading_ones() as u8,
+            a[7usize].leading_ones() as u8,
+            a[8usize].leading_ones() as u8,
+            a[9usize].leading_ones() as u8,
+            a[10usize].leading_ones() as u8,
+            a[11usize].leading_ones() as u8,
+            a[12usize].leading_ones() as u8,
+            a[13usize].leading_ones() as u8,
+            a[14usize].leading_ones() as u8,
+            a[15usize].leading_ones() as u8,
+            a[16usize].leading_ones() as u8,
+            a[17usize].leading_ones() as u8,
+            a[18usize].leading_ones() as u8,
+            a[19usize].leading_ones() as u8,
+            a[20usize].leading_ones() as u8,
+            a[21usize].leading_ones() as u8,
+            a[22usize].leading_ones() as u8,
+            a[23usize].leading_ones() as u8,
+            a[24usize].leading_ones() as u8,
+            a[25usize].leading_ones() as u8,
+            a[26usize].leading_ones() as u8,
+            a[27usize].leading_ones() as u8,
+            a[28usize].leading_ones() as u8,
+            a[29usize].leading_ones() as u8,
+            a[30usize].leading_ones() as u8,
+            a[31usize].leading_ones() as u8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
+        [
+            a[0usize].leading_zeros() as u8,
+            a[1usize].leading_zeros() as u8,
+            a[2usize].leading_zeros() as u8,
+            a[3usize].leading_zeros() as u8,
+            a[4usize].leading_zeros() as u8,
+            a[5usize].leading_zeros() as u8,
+            a[6usize].leading_zeros() as u8,
+            a[7usize].leading_zeros() as u8,
+            a[8usize].leading_zeros() as u8,
+            a[9usize].leading_zeros() as u8,
+            a[10usize].leading_zeros() as u8,
+            a[11usize].leading_zeros() as u8,
+            a[12usize].leading_zeros() as u8,
+            a[13usize].leading_zeros() as u8,
+            a[14usize].leading_zeros() as u8,
+            a[15usize].leading_zeros() as u8,
+            a[16usize].leading_zeros() as u8,
+            a[17usize].leading_zeros() as u8,
+            a[18usize].leading_zeros() as u8,
+            a[19usize].leading_zeros() as u8,
+            a[20usize].leading_zeros() as u8,
+            a[21usize].leading_zeros() as u8,
+            a[22usize].leading_zeros() as u8,
+            a[23usize].leading_zeros() as u8,
+            a[24usize].leading_zeros() as u8,
+            a[25usize].leading_zeros() as u8,
+            a[26usize].leading_zeros() as u8,
+            a[27usize].leading_zeros() as u8,
+            a[28usize].leading_zeros() as u8,
+            a[29usize].leading_zeros() as u8,
+            a[30usize].leading_zeros() as u8,
+            a[31usize].leading_zeros() as u8,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
+        self.count_ones_u8x32(
+            self.and_u8x32(a, self.sub_u8x32(self.not_u8x32(a), self.splat_u8x32(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
+        self.count_ones_u8x32(
+            self.and_u8x32(self.not_u8x32(a), self.sub_u8x32(a, self.splat_u8x32(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_u8x32(self, a: u8x32<Self>) -> u8x32<Self> {
         a
     }
@@ -10514,6 +11002,62 @@ impl Simd for Avx2 {
         self.count_ones_i16x16(self.not_i16x16(a))
     }
     #[inline(always)]
+    fn leading_ones_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
+        [
+            a[0usize].leading_ones() as i16,
+            a[1usize].leading_ones() as i16,
+            a[2usize].leading_ones() as i16,
+            a[3usize].leading_ones() as i16,
+            a[4usize].leading_ones() as i16,
+            a[5usize].leading_ones() as i16,
+            a[6usize].leading_ones() as i16,
+            a[7usize].leading_ones() as i16,
+            a[8usize].leading_ones() as i16,
+            a[9usize].leading_ones() as i16,
+            a[10usize].leading_ones() as i16,
+            a[11usize].leading_ones() as i16,
+            a[12usize].leading_ones() as i16,
+            a[13usize].leading_ones() as i16,
+            a[14usize].leading_ones() as i16,
+            a[15usize].leading_ones() as i16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
+        [
+            a[0usize].leading_zeros() as i16,
+            a[1usize].leading_zeros() as i16,
+            a[2usize].leading_zeros() as i16,
+            a[3usize].leading_zeros() as i16,
+            a[4usize].leading_zeros() as i16,
+            a[5usize].leading_zeros() as i16,
+            a[6usize].leading_zeros() as i16,
+            a[7usize].leading_zeros() as i16,
+            a[8usize].leading_zeros() as i16,
+            a[9usize].leading_zeros() as i16,
+            a[10usize].leading_zeros() as i16,
+            a[11usize].leading_zeros() as i16,
+            a[12usize].leading_zeros() as i16,
+            a[13usize].leading_zeros() as i16,
+            a[14usize].leading_zeros() as i16,
+            a[15usize].leading_zeros() as i16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
+        self.count_ones_i16x16(
+            self.and_i16x16(a, self.sub_i16x16(self.not_i16x16(a), self.splat_i16x16(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
+        self.count_ones_i16x16(
+            self.and_i16x16(self.not_i16x16(a), self.sub_i16x16(a, self.splat_i16x16(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_i16x16(self, a: i16x16<Self>) -> i16x16<Self> {
         let indexes = <u8x32<Self>>::simd_from(
             self,
@@ -11160,6 +11704,62 @@ impl Simd for Avx2 {
     #[inline(always)]
     fn count_zeros_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
         self.count_ones_u16x16(self.not_u16x16(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
+        [
+            a[0usize].leading_ones() as u16,
+            a[1usize].leading_ones() as u16,
+            a[2usize].leading_ones() as u16,
+            a[3usize].leading_ones() as u16,
+            a[4usize].leading_ones() as u16,
+            a[5usize].leading_ones() as u16,
+            a[6usize].leading_ones() as u16,
+            a[7usize].leading_ones() as u16,
+            a[8usize].leading_ones() as u16,
+            a[9usize].leading_ones() as u16,
+            a[10usize].leading_ones() as u16,
+            a[11usize].leading_ones() as u16,
+            a[12usize].leading_ones() as u16,
+            a[13usize].leading_ones() as u16,
+            a[14usize].leading_ones() as u16,
+            a[15usize].leading_ones() as u16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
+        [
+            a[0usize].leading_zeros() as u16,
+            a[1usize].leading_zeros() as u16,
+            a[2usize].leading_zeros() as u16,
+            a[3usize].leading_zeros() as u16,
+            a[4usize].leading_zeros() as u16,
+            a[5usize].leading_zeros() as u16,
+            a[6usize].leading_zeros() as u16,
+            a[7usize].leading_zeros() as u16,
+            a[8usize].leading_zeros() as u16,
+            a[9usize].leading_zeros() as u16,
+            a[10usize].leading_zeros() as u16,
+            a[11usize].leading_zeros() as u16,
+            a[12usize].leading_zeros() as u16,
+            a[13usize].leading_zeros() as u16,
+            a[14usize].leading_zeros() as u16,
+            a[15usize].leading_zeros() as u16,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
+        self.count_ones_u16x16(
+            self.and_u16x16(a, self.sub_u16x16(self.not_u16x16(a), self.splat_u16x16(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
+        self.count_ones_u16x16(
+            self.and_u16x16(self.not_u16x16(a), self.sub_u16x16(a, self.splat_u16x16(1))),
+        )
     }
     #[inline(always)]
     fn swap_bytes_u16x16(self, a: u16x16<Self>) -> u16x16<Self> {
@@ -12113,6 +12713,46 @@ impl Simd for Avx2 {
         self.count_ones_i32x8(self.not_i32x8(a))
     }
     #[inline(always)]
+    fn leading_ones_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
+        [
+            a[0usize].leading_ones() as i32,
+            a[1usize].leading_ones() as i32,
+            a[2usize].leading_ones() as i32,
+            a[3usize].leading_ones() as i32,
+            a[4usize].leading_ones() as i32,
+            a[5usize].leading_ones() as i32,
+            a[6usize].leading_ones() as i32,
+            a[7usize].leading_ones() as i32,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
+        [
+            a[0usize].leading_zeros() as i32,
+            a[1usize].leading_zeros() as i32,
+            a[2usize].leading_zeros() as i32,
+            a[3usize].leading_zeros() as i32,
+            a[4usize].leading_zeros() as i32,
+            a[5usize].leading_zeros() as i32,
+            a[6usize].leading_zeros() as i32,
+            a[7usize].leading_zeros() as i32,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
+        self.count_ones_i32x8(
+            self.and_i32x8(a, self.sub_i32x8(self.not_i32x8(a), self.splat_i32x8(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
+        self.count_ones_i32x8(
+            self.and_i32x8(self.not_i32x8(a), self.sub_i32x8(a, self.splat_i32x8(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_i32x8(self, a: i32x8<Self>) -> i32x8<Self> {
         let indexes = <u8x32<Self>>::simd_from(
             self,
@@ -12772,6 +13412,46 @@ impl Simd for Avx2 {
     #[inline(always)]
     fn count_zeros_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
         self.count_ones_u32x8(self.not_u32x8(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
+        [
+            a[0usize].leading_ones(),
+            a[1usize].leading_ones(),
+            a[2usize].leading_ones(),
+            a[3usize].leading_ones(),
+            a[4usize].leading_ones(),
+            a[5usize].leading_ones(),
+            a[6usize].leading_ones(),
+            a[7usize].leading_ones(),
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
+        [
+            a[0usize].leading_zeros(),
+            a[1usize].leading_zeros(),
+            a[2usize].leading_zeros(),
+            a[3usize].leading_zeros(),
+            a[4usize].leading_zeros(),
+            a[5usize].leading_zeros(),
+            a[6usize].leading_zeros(),
+            a[7usize].leading_zeros(),
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
+        self.count_ones_u32x8(
+            self.and_u32x8(a, self.sub_u32x8(self.not_u32x8(a), self.splat_u32x8(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
+        self.count_ones_u32x8(
+            self.and_u32x8(self.not_u32x8(a), self.sub_u32x8(a, self.splat_u32x8(1))),
+        )
     }
     #[inline(always)]
     fn swap_bytes_u32x8(self, a: u32x8<Self>) -> u32x8<Self> {
@@ -14380,6 +15060,38 @@ impl Simd for Avx2 {
         self.count_ones_i64x4(self.not_i64x4(a))
     }
     #[inline(always)]
+    fn leading_ones_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
+        [
+            a[0usize].leading_ones() as i64,
+            a[1usize].leading_ones() as i64,
+            a[2usize].leading_ones() as i64,
+            a[3usize].leading_ones() as i64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
+        [
+            a[0usize].leading_zeros() as i64,
+            a[1usize].leading_zeros() as i64,
+            a[2usize].leading_zeros() as i64,
+            a[3usize].leading_zeros() as i64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
+        self.count_ones_i64x4(
+            self.and_i64x4(a, self.sub_i64x4(self.not_i64x4(a), self.splat_i64x4(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
+        self.count_ones_i64x4(
+            self.and_i64x4(self.not_i64x4(a), self.sub_i64x4(a, self.splat_i64x4(1))),
+        )
+    }
+    #[inline(always)]
     fn swap_bytes_i64x4(self, a: i64x4<Self>) -> i64x4<Self> {
         let indexes = <u8x32<Self>>::simd_from(
             self,
@@ -15007,6 +15719,38 @@ impl Simd for Avx2 {
     #[inline(always)]
     fn count_zeros_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
         self.count_ones_u64x4(self.not_u64x4(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
+        [
+            a[0usize].leading_ones() as u64,
+            a[1usize].leading_ones() as u64,
+            a[2usize].leading_ones() as u64,
+            a[3usize].leading_ones() as u64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn leading_zeros_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
+        [
+            a[0usize].leading_zeros() as u64,
+            a[1usize].leading_zeros() as u64,
+            a[2usize].leading_zeros() as u64,
+            a[3usize].leading_zeros() as u64,
+        ]
+        .simd_into(self)
+    }
+    #[inline(always)]
+    fn trailing_ones_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
+        self.count_ones_u64x4(
+            self.and_u64x4(a, self.sub_u64x4(self.not_u64x4(a), self.splat_u64x4(1))),
+        )
+    }
+    #[inline(always)]
+    fn trailing_zeros_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {
+        self.count_ones_u64x4(
+            self.and_u64x4(self.not_u64x4(a), self.sub_u64x4(a, self.splat_u64x4(1))),
+        )
     }
     #[inline(always)]
     fn swap_bytes_u64x4(self, a: u64x4<Self>) -> u64x4<Self> {

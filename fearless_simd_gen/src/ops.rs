@@ -1308,6 +1308,30 @@ const INT_OPS: &[Op] = &[
         "Return the number of zeros in the binary representation of each element.",
     ),
     Op::new(
+        "leading_ones",
+        OpKind::VecTraitMethod,
+        OpSig::Unary,
+        "Return the number of leading ones in the binary representation of each element.",
+    ),
+    Op::new(
+        "leading_zeros",
+        OpKind::VecTraitMethod,
+        OpSig::Unary,
+        "Return the number of leading zeros in the binary representation of each element.",
+    ),
+    Op::new(
+        "trailing_ones",
+        OpKind::VecTraitMethod,
+        OpSig::Unary,
+        "Return the number of trailing ones in the binary representation of each element.",
+    ),
+    Op::new(
+        "trailing_zeros",
+        OpKind::VecTraitMethod,
+        OpSig::Unary,
+        "Return the number of trailing zeros in the binary representation of each element.",
+    ),
+    Op::new(
         "swap_bytes",
         OpKind::VecTraitMethod,
         OpSig::Unary,

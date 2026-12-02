@@ -7,12 +7,13 @@ use crate::arch::x86::{
     unpack_intrinsic,
 };
 use crate::generic::{
-    byte_compact_op, compact_128_op, concat_swizzle_dyn_precise_body, count_zeros_method,
-    fallback_method, generic_block_combine, generic_block_split, generic_clamp_int,
-    generic_classify, generic_mask_from_bitmask, generic_mask_from_vector, generic_mask_set,
-    generic_mask_to_vector, generic_op, generic_op_name, generic_round, generic_to_degrees_radians,
-    integer_lane_mask_rotate, integer_lane_mask_splat_arg, recursive_swizzle_dyn_precise_body,
-    reverse_method, reverse_vector_mask_method,
+    byte_compact_op, compact_128_op, concat_swizzle_dyn_precise_body, fallback_method,
+    generic_block_combine, generic_block_split, generic_clamp_int, generic_classify,
+    generic_mask_from_bitmask, generic_mask_from_vector, generic_mask_set, generic_mask_to_vector,
+    generic_op, generic_op_name, generic_round, generic_to_degrees_radians,
+    integer_lane_mask_rotate, integer_lane_mask_splat_arg, other_count_method,
+    recursive_swizzle_dyn_precise_body, reverse_method, reverse_vector_mask_method,
+    trailing_from_count_ones,
 };
 use crate::level::Level;
 use crate::ops::{
@@ -2036,13 +2037,6 @@ impl X86 {
         }
     }
 
-    fn handle_count_zeros(&self, op: Op, vec_ty: &VecType) -> TokenStream {
-        match *self {
-            Self::Sse2 => fallback_method(op, vec_ty), // slightly faster than going through the generic code
-            Self::Sse4_2 | Self::Avx2 | Self::Avx512 => count_zeros_method(op, vec_ty),
-        }
-    }
-
     fn handle_swap_bytes(&self, op: Op, vec_ty: &VecType) -> TokenStream {
         let method_sig = op.simd_trait_method_sig(vec_ty);
         // swap_bytes is a noop for i8/u8
@@ -2798,12 +2792,50 @@ impl X86 {
             };
         }
 
-        if method == "count_zeros" {
-            return self.handle_count_zeros(op, vec_ty);
+        if *self == Self::Sse2
+            && matches!(
+                method,
+                "count_zeros"
+                    | "count_ones"
+                    | "leading_zeros"
+                    | "leading_ones"
+                    | "trailing_zeros"
+                    | "trailing_ones"
+            )
+        {
+            // LLVM auto-vectorizes those methods well, so we don't need to it manually
+            return fallback_method(op, vec_ty);
         }
 
+        if method == "count_zeros" {
+            return other_count_method(op, vec_ty);
+        }
         if method == "count_ones" {
             return self.handle_count_ones(op, vec_ty);
+        }
+        if matches!(method, "trailing_zeros" | "trailing_ones") {
+            return trailing_from_count_ones(op, vec_ty);
+        }
+        if matches!(method, "leading_zeros" | "leading_ones") {
+            // AVX512 has lzcnt instructions, but only for 32 and 64 bit scalars
+            if *self == Self::Avx512 && matches!(vec_ty.scalar_bits, 32 | 64) {
+                if method == "leading_ones" {
+                    return other_count_method(op, vec_ty);
+                }
+
+                let lzcnt = intrinsic_ident(
+                    "lzcnt",
+                    &format!("epi{}", vec_ty.scalar_bits),
+                    vec_ty.n_bits(),
+                );
+                return self.kernel_method(op, vec_ty, |token| {
+                    quote! {
+                        #lzcnt(a.into()).simd_into(#token)
+                    }
+                });
+            }
+
+            return fallback_method(op, vec_ty);
         }
 
         if method == "swap_bytes" {

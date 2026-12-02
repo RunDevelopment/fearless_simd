@@ -31,6 +31,10 @@ fn count_bits_method(op: Op, vec_ty: &VecType) -> TokenStream {
     let count = match op.method {
         "count_ones" => quote! { count_ones },
         "count_zeros" => quote! { count_zeros },
+        "trailing_ones" => quote! { trailing_ones },
+        "trailing_zeros" => quote! { trailing_zeros },
+        "leading_ones" => quote! { leading_ones },
+        "leading_zeros" => quote! { leading_zeros },
         _ => unreachable!("count_bits_method only implements bit-counting operations"),
     };
     let method_sig = op.simd_trait_method_sig(vec_ty);
@@ -41,12 +45,7 @@ fn count_bits_method(op: Op, vec_ty: &VecType) -> TokenStream {
                 let value = lane(quote! { a }, vec_ty, idx);
                 match (vec_ty.scalar, vec_ty.scalar_bits) {
                     (ScalarType::Unsigned, 32) => quote! { #value.#count() },
-                    (ScalarType::Int, 32) => quote! { #value.#count().cast_signed() },
-                    (_, 64) => quote! { #scalar::from(#value.#count()) },
-                    (_, 8 | 16) => {
-                        quote! { #scalar::try_from(#value.#count()).unwrap() }
-                    }
-                    _ => unreachable!(),
+                    _ => quote! { #value.#count() as #scalar },
                 }
             })
             .collect::<Vec<_>>(),
@@ -147,7 +146,15 @@ impl Level for Fallback {
                     };
                 }
 
-                if matches!(method, "count_ones" | "count_zeros") {
+                if matches!(
+                    method,
+                    "count_ones"
+                        | "count_zeros"
+                        | "leading_ones"
+                        | "leading_zeros"
+                        | "trailing_ones"
+                        | "trailing_zeros"
+                ) {
                     return count_bits_method(op, vec_ty);
                 }
 

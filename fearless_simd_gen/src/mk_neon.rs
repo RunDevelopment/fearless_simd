@@ -5,11 +5,10 @@ use proc_macro2::{Ident, Literal, Span, TokenStream};
 use quote::{ToTokens as _, format_ident, quote};
 
 use crate::generic::{
-    CompactOptions, byte_compact_op, compact_128_op, composed_compact_op, count_zeros_method,
-    fallback_method, generic_clamp_int, generic_classify, generic_mask_from_vector,
-    generic_mask_set, generic_mask_to_vector, generic_op_name, generic_to_degrees_radians,
-    integer_lane_mask_rotate, integer_lane_mask_splat_arg, reverse_method,
-    reverse_vector_mask_method,
+    CompactOptions, byte_compact_op, compact_128_op, composed_compact_op, fallback_method,
+    generic_clamp_int, generic_classify, generic_mask_from_vector, generic_mask_set,
+    generic_mask_to_vector, generic_op_name, generic_to_degrees_radians, integer_lane_mask_rotate,
+    integer_lane_mask_splat_arg, other_count_method, reverse_method, reverse_vector_mask_method,
 };
 use crate::level::Level;
 use crate::ops::{NarrowingMode, Op, SlideGranularity, relaxed_narrow_method};
@@ -303,12 +302,51 @@ impl Level for Neon {
                     return reverse_method(op, vec_ty);
                 }
 
-                if method == "count_zeros" {
-                    return count_zeros_method(op, vec_ty);
+                if matches!(method, "count_zeros" | "leading_ones" | "trailing_ones") {
+                    return other_count_method(op, vec_ty);
                 }
-
                 if method == "count_ones" {
                     return self.handle_count_ones(op, vec_ty);
+                }
+                if method == "leading_zeros" && vec_ty.scalar_bits == 64 {
+                    // There is no 64-bit clz instruction for NEON, so we need to emulate it using 32-bit clz.
+                    return quote! {
+                        #method_sig {
+                            let a_u32x4: u32x4<_> = Bytes::bitcast(a);
+                            // Combined count is the sum the counts for upper and lower 32 bits IF the upper 32 bits are all zeros.
+                            // Otherwise, the combined count is equal to the count for the upper 32 bits.
+                            let clz_u32x4 = self.leading_zeros_u32x4(a_u32x4);
+                            let is_zero_i32x4 = self.simd_eq_u32x4(a_u32x4, self.splat_u32x4(0)).to_vector();
+                            // This mask has the following form:
+                            // - If the upper 32 bits are all zeros, the mask is all ones in the corresponding lower 32 bits and zeros elsewhere.
+                            // - If the upper 32 bits are not all zeros, the mask is all zeros.
+                            let mask: u32x4<_> = Bytes::bitcast(self.shr_u64x2(Bytes::bitcast(is_zero_i32x4), 32));
+                            // This set the count for the lower 32 bits to zero if the upper 32 bits are not all zeros.
+                            let adjusted_clz = self.and_u32x4(clz_u32x4, self.not_u32x4(mask));
+                            let clz = self.pairwise_widening_add_u32x2(adjusted_clz);
+                            Bytes::bitcast(clz)
+                        }
+                    };
+                }
+                if method == "leading_zeros" {
+                    let signed = if vec_ty.scalar == ScalarType::Int {
+                        "s"
+                    } else {
+                        "u"
+                    };
+                    let clz_op = format_ident!("vclzq_{}{}", signed, vec_ty.scalar_bits);
+                    return self.kernel_method(op, vec_ty, |token| {
+                        quote! { #clz_op(a.into()).simd_into(#token) }
+                    });
+                }
+                if method == "trailing_zeros" {
+                    let rev = generic_op_name("reverse_bits", vec_ty);
+                    let clz = generic_op_name("leading_zeros", vec_ty);
+                    return quote! {
+                        #method_sig {
+                            self.#clz(self.#rev(a))
+                        }
+                    };
                 }
 
                 if method == "swap_bytes" {

@@ -842,6 +842,28 @@ impl Simd for Neon {
         self.count_ones_i8x16(self.not_i8x16(a))
     }
     #[inline(always)]
+    fn leading_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        self.leading_zeros_i8x16(self.not_i8x16(a))
+    }
+    #[inline(always)]
+    fn leading_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        crate::kernel!(
+            #[inline(always)]
+            fn kernel(token: Neon, a: i8x16<Neon>) -> i8x16<Neon> {
+                vclzq_s8(a.into()).simd_into(token)
+            }
+        );
+        kernel(self, a)
+    }
+    #[inline(always)]
+    fn trailing_ones_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        self.trailing_zeros_i8x16(self.not_i8x16(a))
+    }
+    #[inline(always)]
+    fn trailing_zeros_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
+        self.leading_zeros_i8x16(self.reverse_bits_i8x16(a))
+    }
+    #[inline(always)]
     fn swap_bytes_i8x16(self, a: i8x16<Self>) -> i8x16<Self> {
         a
     }
@@ -1493,6 +1515,28 @@ impl Simd for Neon {
     #[inline(always)]
     fn count_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
         self.count_ones_u8x16(self.not_u8x16(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        self.leading_zeros_u8x16(self.not_u8x16(a))
+    }
+    #[inline(always)]
+    fn leading_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        crate::kernel!(
+            #[inline(always)]
+            fn kernel(token: Neon, a: u8x16<Neon>) -> u8x16<Neon> {
+                vclzq_u8(a.into()).simd_into(token)
+            }
+        );
+        kernel(self, a)
+    }
+    #[inline(always)]
+    fn trailing_ones_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        self.trailing_zeros_u8x16(self.not_u8x16(a))
+    }
+    #[inline(always)]
+    fn trailing_zeros_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
+        self.leading_zeros_u8x16(self.reverse_bits_u8x16(a))
     }
     #[inline(always)]
     fn swap_bytes_u8x16(self, a: u8x16<Self>) -> u8x16<Self> {
@@ -2289,6 +2333,28 @@ impl Simd for Neon {
         self.count_ones_i16x8(self.not_i16x8(a))
     }
     #[inline(always)]
+    fn leading_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        self.leading_zeros_i16x8(self.not_i16x8(a))
+    }
+    #[inline(always)]
+    fn leading_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        crate::kernel!(
+            #[inline(always)]
+            fn kernel(token: Neon, a: i16x8<Neon>) -> i16x8<Neon> {
+                vclzq_s16(a.into()).simd_into(token)
+            }
+        );
+        kernel(self, a)
+    }
+    #[inline(always)]
+    fn trailing_ones_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        self.trailing_zeros_i16x8(self.not_i16x8(a))
+    }
+    #[inline(always)]
+    fn trailing_zeros_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
+        self.leading_zeros_i16x8(self.reverse_bits_i16x8(a))
+    }
+    #[inline(always)]
     fn swap_bytes_i16x8(self, a: i16x8<Self>) -> i16x8<Self> {
         crate::kernel!(
             #[inline(always)]
@@ -2874,6 +2940,28 @@ impl Simd for Neon {
     #[inline(always)]
     fn count_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
         self.count_ones_u16x8(self.not_u16x8(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        self.leading_zeros_u16x8(self.not_u16x8(a))
+    }
+    #[inline(always)]
+    fn leading_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        crate::kernel!(
+            #[inline(always)]
+            fn kernel(token: Neon, a: u16x8<Neon>) -> u16x8<Neon> {
+                vclzq_u16(a.into()).simd_into(token)
+            }
+        );
+        kernel(self, a)
+    }
+    #[inline(always)]
+    fn trailing_ones_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        self.trailing_zeros_u16x8(self.not_u16x8(a))
+    }
+    #[inline(always)]
+    fn trailing_zeros_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
+        self.leading_zeros_u16x8(self.reverse_bits_u16x8(a))
     }
     #[inline(always)]
     fn swap_bytes_u16x8(self, a: u16x8<Self>) -> u16x8<Self> {
@@ -3713,6 +3801,28 @@ impl Simd for Neon {
         self.count_ones_i32x4(self.not_i32x4(a))
     }
     #[inline(always)]
+    fn leading_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        self.leading_zeros_i32x4(self.not_i32x4(a))
+    }
+    #[inline(always)]
+    fn leading_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        crate::kernel!(
+            #[inline(always)]
+            fn kernel(token: Neon, a: i32x4<Neon>) -> i32x4<Neon> {
+                vclzq_s32(a.into()).simd_into(token)
+            }
+        );
+        kernel(self, a)
+    }
+    #[inline(always)]
+    fn trailing_ones_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        self.trailing_zeros_i32x4(self.not_i32x4(a))
+    }
+    #[inline(always)]
+    fn trailing_zeros_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
+        self.leading_zeros_i32x4(self.reverse_bits_i32x4(a))
+    }
+    #[inline(always)]
     fn swap_bytes_i32x4(self, a: i32x4<Self>) -> i32x4<Self> {
         crate::kernel!(
             #[inline(always)]
@@ -4307,6 +4417,28 @@ impl Simd for Neon {
     #[inline(always)]
     fn count_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
         self.count_ones_u32x4(self.not_u32x4(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        self.leading_zeros_u32x4(self.not_u32x4(a))
+    }
+    #[inline(always)]
+    fn leading_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        crate::kernel!(
+            #[inline(always)]
+            fn kernel(token: Neon, a: u32x4<Neon>) -> u32x4<Neon> {
+                vclzq_u32(a.into()).simd_into(token)
+            }
+        );
+        kernel(self, a)
+    }
+    #[inline(always)]
+    fn trailing_ones_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        self.trailing_zeros_u32x4(self.not_u32x4(a))
+    }
+    #[inline(always)]
+    fn trailing_zeros_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
+        self.leading_zeros_u32x4(self.reverse_bits_u32x4(a))
     }
     #[inline(always)]
     fn swap_bytes_u32x4(self, a: u32x4<Self>) -> u32x4<Self> {
@@ -5776,6 +5908,28 @@ impl Simd for Neon {
         self.count_ones_i64x2(self.not_i64x2(a))
     }
     #[inline(always)]
+    fn leading_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        self.leading_zeros_i64x2(self.not_i64x2(a))
+    }
+    #[inline(always)]
+    fn leading_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        let a_u32x4: u32x4<_> = Bytes::bitcast(a);
+        let clz_u32x4 = self.leading_zeros_u32x4(a_u32x4);
+        let is_zero_i32x4 = self.simd_eq_u32x4(a_u32x4, self.splat_u32x4(0)).to_vector();
+        let mask: u32x4<_> = Bytes::bitcast(self.shr_u64x2(Bytes::bitcast(is_zero_i32x4), 32));
+        let adjusted_clz = self.and_u32x4(clz_u32x4, self.not_u32x4(mask));
+        let clz = self.pairwise_widening_add_u32x2(adjusted_clz);
+        Bytes::bitcast(clz)
+    }
+    #[inline(always)]
+    fn trailing_ones_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        self.trailing_zeros_i64x2(self.not_i64x2(a))
+    }
+    #[inline(always)]
+    fn trailing_zeros_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
+        self.leading_zeros_i64x2(self.reverse_bits_i64x2(a))
+    }
+    #[inline(always)]
     fn swap_bytes_i64x2(self, a: i64x2<Self>) -> i64x2<Self> {
         crate::kernel!(
             #[inline(always)]
@@ -6289,6 +6443,28 @@ impl Simd for Neon {
     #[inline(always)]
     fn count_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
         self.count_ones_u64x2(self.not_u64x2(a))
+    }
+    #[inline(always)]
+    fn leading_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        self.leading_zeros_u64x2(self.not_u64x2(a))
+    }
+    #[inline(always)]
+    fn leading_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        let a_u32x4: u32x4<_> = Bytes::bitcast(a);
+        let clz_u32x4 = self.leading_zeros_u32x4(a_u32x4);
+        let is_zero_i32x4 = self.simd_eq_u32x4(a_u32x4, self.splat_u32x4(0)).to_vector();
+        let mask: u32x4<_> = Bytes::bitcast(self.shr_u64x2(Bytes::bitcast(is_zero_i32x4), 32));
+        let adjusted_clz = self.and_u32x4(clz_u32x4, self.not_u32x4(mask));
+        let clz = self.pairwise_widening_add_u32x2(adjusted_clz);
+        Bytes::bitcast(clz)
+    }
+    #[inline(always)]
+    fn trailing_ones_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        self.trailing_zeros_u64x2(self.not_u64x2(a))
+    }
+    #[inline(always)]
+    fn trailing_zeros_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
+        self.leading_zeros_u64x2(self.reverse_bits_u64x2(a))
     }
     #[inline(always)]
     fn swap_bytes_u64x2(self, a: u64x2<Self>) -> u64x2<Self> {
